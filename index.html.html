@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claim 0AB500000 Celebration</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial Black', sans-serif;
+      background: radial-gradient(circle, #111 20%, #000 100%);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 40px;
+      color: #ffea00;
+      text-shadow: 0 0 20px #ff00ff;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff00ff; }
+      to { text-shadow: 0 0 30px #00ffff; }
+    }
+
+    .disco-ball {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: repeating-linear-gradient(
+        45deg,
+        #ccc,
+        #ccc 5px,
+        #999 5px,
+        #999 10px
+      );
+      margin: 40px auto;
+      animation: spin 4s linear infinite;
+      box-shadow: 0 0 40px #fff;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .claim {
+      font-size: 2rem;
+      margin-top: 20px;
+      color: #00ffff;
+    }
+
+    .dancefloor {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+    }
+
+    .tile {
+      transition: all 0.1s linear;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      background: #ff00ff;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #fff;
+    }
+
+    button:hover {
+      background: #00ffff;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🕺 CLAIM 0AB500000 🪩</h1>
+  <div class="disco-ball"></div>
+
+  <!-- ✅ Updated text -->
+  <div class="claim">You Only 0AB500000 Once 🕺</div>
+
+  <button onclick="startParty()">Start the Party 🎶</button>
+
+  <audio id="music" loop>
+    <source src="vibehorn-disco-funk-background-507219.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="dancefloor" id="dancefloor"></div>
+
+  <script>
+    const audio = document.getElementById('music');
+    const floor = document.getElementById('dancefloor');
+
+    // Create tiles
+    const tiles = [];
+    for (let i = 0; i < 100; i++) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      floor.appendChild(tile);
+      tiles.push(tile);
+    }
+
+    let audioContext, analyser, source, dataArray;
+
+    function startParty() {
+      audio.volume = 0.8;
+      audio.play();
+
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioContext.createAnalyser();
+      source = audioContext.createMediaElementSource(audio);
+
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+
+      analyser.fftSize = 256;
+      const bufferLength = analyser.frequencyBinCount;
+      dataArray = new Uint8Array(bufferLength);
+
+      animate();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      analyser.getByteFrequencyData(dataArray);
+
+      let bass = 0;
+      for (let i = 0; i < 10; i++) {
+        bass += dataArray[i];
+      }
+      bass = bass / 10;
+
+      const intensity = bass / 255;
+
+      tiles.forEach((tile, index) => {
+        const hue = Math.floor((index * 10 + Date.now() / 10) % 360);
+        const brightness = 30 + intensity * 70;
+
+        tile.style.backgroundColor = `hsl(${hue}, 100%, ${brightness}%)`;
+        tile.style.transform = `scale(${1 + intensity * 0.5})`;
+      });
+    }
+  </script>
+
+</body>
+</html>
